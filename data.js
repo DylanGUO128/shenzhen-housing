@@ -1,11 +1,11 @@
 window.HOUSING_DATA = {
   "schemaVersion": 1,
-  "lastCheckedAt": "2026-12-12T23:38:53+08:00",
+  "lastCheckedAt": "2026-12-13T00:33:05+08:00",
   "isInitialSnapshot": true,
   "lastCheckNewProjectIds": [],
   "districtVerification": "区级住建部门网站尚未核实,仅核对市住建局官网公告",
   "checkStatus": "partial",
-  "checkMessage": "首次整理仅覆盖市住建局部分批次；12月13日人工核对并补录部分批次，未完成全量扫描；区级栏目、常态化房源及历史批次仍未查全",
+  "checkMessage": "12月13日复核市级两个栏目各前6页中的2026年9月13日至12月13日配售通告，并补录部分历史批次；其他历史批次、区级栏目、常态化入口及实时余量未查全",
   "sources": [
     {
       "name": "深圳市住房和建设局官网-通知公告",
@@ -487,6 +487,182 @@ window.HOUSING_DATA = {
       "updatedAt": "2026-12-13",
       "announcementDate": "2026-09-04",
       "notes": "预计2026-10-31前交付，为当时公告预计时间，实际交付情况未核实。咨询电话0755-26662667。"
+    },
+    {
+      "id": "szjj-2026-069-longqihuafu",
+      "name": "龙栖华府",
+      "district": "龙岗",
+      "housingType": "安居型商品房",
+      "officialUrl": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12980810.html",
+      "noticeUrl": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12980824.html",
+      "status": "closed",
+      "statusNote": "以下为历史配售批次，认购已截止；该项目后续另有配售批次，房源可能重叠，不能将各批数量相加。当前可认购情况和剩余房源未核实。",
+      "address": "深圳市龙岗区园山街道福桐路79号",
+      "subscription": {
+        "start": "2026-09-15T09:00:00+08:00",
+        "end": "2026-10-11T18:00:00+08:00",
+        "note": "069号历史批次集中认购，已结束。"
+      },
+      "units": [
+        {
+          "layout": "两房",
+          "area": "约67平方米",
+          "count": 2289,
+          "price": null
+        },
+        {
+          "layout": "三房",
+          "area": "约85平方米",
+          "count": 1038,
+          "price": null
+        }
+      ],
+      "totalUnits": 3327,
+      "priceSummary": "项目配售均价 24353.98 元/平方米（按建筑面积计算，含装修价格 1373.98 元/平方米）；单套价格以官方价格表为准。",
+      "eligibility": [
+        "第一队列：符合条件的安居型商品房在册轮候家庭或领军人才。",
+        "第二、第三队列有不同的本市户籍、社保和单身年龄要求，详见本批次官方公告。",
+        "申请家庭还须符合住房和政策性住房等限制，详见本批次官方公告。",
+        "单身及二至三人家庭可认购两房；领军人才、四人及以上家庭可认购两房或三房。",
+        "上述为历史批次条件，不能代替后续批次的资格核验。"
+      ],
+      "attachments": [],
+      "firstSeenAt": "2026-12-13",
+      "updatedAt": "2026-12-13",
+      "announcementDate": "2026-09-14",
+      "notes": "069号选房通告于2026-10-22发布。091号是同项目的后续批次；不能推断实际成交、现有余量或最新交付。项目咨询电话 0755-28266891。"
+    },
+    {
+      "id": "szjj-2026-072-weichengxianderuifu",
+      "name": "伟城贤德瑞府",
+      "district": "光明",
+      "housingType": "安居型商品房",
+      "officialUrl": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12995216.html",
+      "noticeUrl": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12995211.html",
+      "status": "closed",
+      "statusNote": "以下为历史配售批次，认购已截止；该项目后续另有配售批次，房源可能重叠，不能将各批数量相加。当前可认购情况和剩余房源未核实。",
+      "address": "深圳市光明区公明街道李松蓢大园路与李松蓢炮台路交汇处西南侧",
+      "subscription": {
+        "start": "2026-09-23T09:00:00+08:00",
+        "end": "2026-10-11T18:00:00+08:00",
+        "note": "072号历史批次集中认购，已结束。"
+      },
+      "units": [
+        {
+          "layout": "两房",
+          "area": "约70平方米",
+          "count": 163,
+          "price": null
+        },
+        {
+          "layout": "三房（含无障碍13套）",
+          "area": "约90平方米",
+          "count": 83,
+          "price": null
+        }
+      ],
+      "totalUnits": 246,
+      "priceSummary": "项目配售均价 21950 元/平方米（按建筑面积计算，不含装修）；公告称室内带装修交付，装修价格及单套价格请以官方资料为准。",
+      "eligibility": [
+        "第一队列：符合条件的安居型商品房在册轮候家庭或领军人才。",
+        "第二、第三队列有不同的本市户籍、社保和单身年龄要求，详见本批次官方公告。",
+        "申请家庭还须符合住房和政策性住房等限制，详见本批次官方公告。",
+        "单身及二至三人家庭可认购两房；领军人才、四人及以上家庭可认购两房或三房。",
+        "上述为历史批次条件，不能代替后续批次的资格核验。"
+      ],
+      "attachments": [],
+      "firstSeenAt": "2026-12-13",
+      "updatedAt": "2026-12-13",
+      "announcementDate": "2026-09-22",
+      "notes": "072号选房通告于2026-10-22发布。090号是同项目的后续批次，房源可能重叠。项目咨询电话 0755-88656566。"
+    },
+    {
+      "id": "szjj-2026-077-jinxiyuan",
+      "name": "缙熙园",
+      "district": "龙华",
+      "housingType": "安居型商品房",
+      "officialUrl": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_13003235.html",
+      "noticeUrl": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_13003238.html",
+      "status": "closed",
+      "statusNote": "以下为历史配售批次，认购已截止；该项目后续另有配售批次，房源可能重叠，不能将各批数量相加。当前可认购情况和剩余房源未核实。",
+      "address": "深圳市龙华区福城街道龙澜大道与悦兴路交汇处",
+      "subscription": {
+        "start": "2026-09-30T09:00:00+08:00",
+        "end": "2026-10-18T18:00:00+08:00",
+        "note": "077号历史批次集中认购，已结束。"
+      },
+      "units": [
+        {
+          "layout": "两房",
+          "area": "约68平方米",
+          "count": 194,
+          "price": null
+        },
+        {
+          "layout": "三房",
+          "area": "约89平方米",
+          "count": 54,
+          "price": null
+        }
+      ],
+      "totalUnits": 248,
+      "priceSummary": "项目配售均价 28205 元/平方米（按建筑面积计算，含装修价格 1405 元/平方米）；单套价格以官方价格表为准。",
+      "eligibility": [
+        "第一队列：符合条件的安居型商品房在册轮候家庭或领军人才。",
+        "第二、第三队列有不同的本市户籍、社保和单身年龄要求，详见本批次官方公告。",
+        "申请家庭还须符合住房和政策性住房等限制，详见本批次官方公告。",
+        "单身及二至三人家庭可认购两房；领军人才、四人及以上家庭可认购两房或三房。",
+        "上述为历史批次条件，不能代替后续批次的资格核验。"
+      ],
+      "attachments": [],
+      "firstSeenAt": "2026-12-13",
+      "updatedAt": "2026-12-13",
+      "announcementDate": "2026-09-29",
+      "notes": "077号选房通告于2026-10-29发布。094号是同项目的后续批次，房源可能重叠。本批次公告称按预售模式配售；现状需以最新资料为准。项目咨询电话 0755-83138281。"
+    },
+    {
+      "id": "szjj-2026-067-jinxiyuan",
+      "name": "缙熙园",
+      "district": "龙华",
+      "housingType": "安居型商品房",
+      "officialUrl": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_12947006.html",
+      "noticeUrl": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_12947009.html",
+      "status": "closed",
+      "statusNote": "以下为历史配售批次，认购已截止；该项目后续另有配售批次，房源可能重叠，不能将各批数量相加。当前可认购情况和剩余房源未核实。",
+      "address": "深圳市龙华区福城街道龙澜大道与悦兴路交汇处",
+      "subscription": {
+        "start": "2026-08-22T09:00:00+08:00",
+        "end": "2026-09-06T18:00:00+08:00",
+        "note": "067号历史批次集中认购，已结束。"
+      },
+      "units": [
+        {
+          "layout": "两房",
+          "area": "约68平方米",
+          "count": 199,
+          "price": null
+        },
+        {
+          "layout": "三房",
+          "area": "约89平方米",
+          "count": 54,
+          "price": null
+        }
+      ],
+      "totalUnits": 253,
+      "priceSummary": "项目配售均价 28205 元/平方米（按建筑面积计算，含装修价格 1405 元/平方米）；单套价格以官方价格表为准。",
+      "eligibility": [
+        "第一队列：符合条件的安居型商品房在册轮候家庭或领军人才。",
+        "第二、第三队列有不同的本市户籍、社保和单身年龄要求，详见本批次官方公告。",
+        "申请家庭还须符合住房和政策性住房等限制，详见本批次官方公告。",
+        "单身及二至三人家庭可认购两房；领军人才、四人及以上家庭可认购两房或三房。",
+        "上述为历史批次条件，不能代替后续批次的资格核验。"
+      ],
+      "attachments": [],
+      "firstSeenAt": "2026-12-13",
+      "updatedAt": "2026-12-13",
+      "announcementDate": "2026-08-21",
+      "notes": "067号首次公告在三个月窗口之前，但选房通告发表于2026-09-18。077号和094号为同项目后续批次，房源可能重叠。本批次公告称按预售模式配售；现状需以最新资料为准。项目咨询电话 0755-83138281。"
     }
   ],
   "weeklySummary": null

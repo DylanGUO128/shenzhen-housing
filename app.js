@@ -266,10 +266,15 @@
     return (sub.start ? formatDate(sub.start, true) : "未公布") + " 至 " + (sub.end ? formatDate(sub.end, true) : "未公布");
   }
 
+  function batchLabel(p) {
+    var m = /^szjj-(\d{4})-(\d{3})-/.exec(String((p && p.id) || ""));
+    return m ? m[1] + "年 " + m[2] + "号批次" : "";
+  }
+
   function unitsText(p) {
     var n = Array.isArray(p.units) ? p.units.filter(Boolean).length : 0;
     var kinds = n ? n + " 类房源" : "房型待核实";
-    return kinds + " · 共 " + (p.totalUnits == null ? "未公布" : p.totalUnits + " 套");
+    return kinds + " · 本批公告 " + (p.totalUnits == null ? "未公布" : p.totalUnits + " 套");
   }
 
   // Decoration status is read only from explicit wording in the official price note, never guessed.
@@ -324,6 +329,7 @@
       var isNew = ctx.newIds.indexOf(p.id) !== -1;
       var name = (isNew ? '<span class="tag new">新</span>' : "") +
         '<a class="plink" href="' + esc(hashFor(p.id)) + '">' + esc(p.name || "未命名项目") + "</a>" +
+        (batchLabel(p) ? '<span class="line meta">' + esc(batchLabel(p)) + "</span>" : "") +
         (p.housingType ? '<span class="line meta">' + esc(p.housingType) + "</span>" : "") +
         (opts.compact ? "" : '<span class="line more" aria-hidden="true">看房型与详情 ›</span>');
       h += '<tr class="p' + pr + '" data-id="' + esc(p.id) + '">' +
@@ -436,6 +442,7 @@
     var h = '<article class="card project p' + pr + '" data-id="' + esc(p.id) + '">';
     h += back;
     h += '<h2 id="detail-title" tabindex="-1">' + (isNew ? '<span class="tag new">新</span>' : "") + esc(p.name || "未命名项目") + "</h2>";
+    if (batchLabel(p)) h += '<p class="meta">' + esc(batchLabel(p)) + "</p>";
     h += '<p class="meta ann">官方公告：' + esc(announcedText(p)) + "</p>";
     h += '<p class="meta">' + districtCell(p);
     if (p.housingType) h += " · " + esc(p.housingType);
@@ -499,7 +506,7 @@
     var counts = {};
     all.forEach(function (p) { var k = tabOf(p); if (k !== key) counts[k] = (counts[k] || 0) + 1; });
     var links = TABS.filter(function (o) { return counts[o.key]; }).map(function (o) {
-      return '<a href="' + tabHash(o.key) + '">' + esc(o.label) + " " + counts[o.key] + " 个</a>";
+      return '<a href="' + tabHash(o.key) + '">' + esc(o.label) + " " + counts[o.key] + " 批</a>";
     });
     return {
       news: projectsInTab(all, key),
@@ -560,7 +567,7 @@
       var fresh = list.filter(function (p) { return newIds.indexOf(p.id) !== -1; }).length;
       var cur = t.key === current ? ' aria-current="' + (inDetail ? "true" : "page") + '"' : "";
       return '<a class="tab' + (t.key === "pending" ? " pend" : "") + '" href="' + tabHash(t.key) + '"' + cur + ">" +
-        esc(t.label) + '<span class="count">' + list.length + " 个</span>" +
+        esc(t.label) + '<span class="count">' + list.length + " 批</span>" +
         (fresh ? '<span class="tag new">新 ' + fresh + "</span>" : "") + "</a>";
     }).join("");
   }
@@ -788,7 +795,7 @@
   function renderList() {
     var t = tabInfo(state.tab);
     var shown = sortProjects(filterProjects(projectsInTab(projects, state.tab), state.district), state.sort, ctx.now);
-    doc.getElementById("list").innerHTML = pendingTypeNote(state.tab) + (shown.length
+    doc.getElementById("list").innerHTML = pendingTypeNote(state.tab) + (shown.length ? '<p class="meta">按配售批次列出；同项目不同批次可能包含重复房源，公告数量不能相加，也不是实时余量。</p>' : "") + (shown.length
       ? renderTable(shown, ctx, { caption: t.label + "汇总（点项目名看房型与详情）" })
       : '<p class="card empty">' + esc(emptyText(data, state.district === "all" ? "" : state.district, t.label)) + "</p>");
   }
