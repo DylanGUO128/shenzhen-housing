@@ -14,21 +14,24 @@
   <p class="check" id="check">正在读取数据…</p>
 </header>
 <main>
+  <div id="freshness" role="status" hidden></div>
   <div id="alert" role="alert"></div>
   <nav id="tabs" class="tabs" aria-label="住房类型"></nav>
   <div id="home">
+    <section id="live" class="card live" aria-labelledby="live-h" hidden></section>
     <section id="new" class="card summary" hidden></section>
     <section id="summary" class="card summary" hidden></section>
     <section class="controls" aria-label="筛选与排序">
       <div class="chips" id="filters" role="group" aria-label="地区"></div>
       <label class="sort">排序
-        <select id="sort">
+        <select id="sort" autocomplete="off">
+          <option value="announced" selected>按最新官方公告日（最新在上）</option>
           <option value="priority">按地区优先</option>
-          <option value="announced">按公告日期</option>
           <option value="deadline">按截止时间</option>
           <option value="updated">按最近更新</option>
         </select>
       </label>
+      <p class="meta prionote">区域优先级仅供筛选参考，是本页按家人关注偏好设定，不是官方分级。</p>
     </section>
     <section id="list" class="card listcard" aria-live="polite"></section>
     <section id="eligibility" class="card elig" aria-labelledby="elig-h" hidden></section>

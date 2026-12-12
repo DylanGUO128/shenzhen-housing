@@ -177,3 +177,44 @@ tbody th { font-weight: 600; }
   .summary .rtable tbody tr, .project .rtable tbody tr { border-color: var(--line); }
 }
 .alt { color: var(--warn); }
+
+/* Batches inside their subscription window must stand out in every layout. */
+:root { --live: #1b5e20; --live-soft: #e6f4e7; }
+.card.live { border: 3px solid var(--live); background: var(--live-soft); }
+.card.live h2 { margin: 0 0 8px; font-size: 22px; color: var(--live); }
+.livelist { margin: 0 0 8px; padding-left: 1.2em; }
+.livelist li { margin-bottom: 8px; }
+.livelist.soon .plink { font-size: 19px; }
+.tag.live { background: var(--live); color: #fff; font-size: 17px; }
+.tag.soon { background: var(--accent); color: #fff; }
+.st-open { background: var(--live); color: #fff; }
+.rtable tr[data-st="open"] { background: var(--live-soft); }
+.rtable tr[data-st="open"] > th:first-child { box-shadow: inset 8px 0 0 var(--live); }
+.rtable tr[data-st="upcoming"] > th:first-child { box-shadow: inset 6px 0 0 var(--accent); }
+.rtable .left { font-weight: 700; color: var(--live); }
+.rtable tr[data-st="upcoming"] .left { color: var(--accent); }
+.progcol .fact { font-size: 17px; margin-bottom: 4px; }
+.progcol .pend, .progcol .none { font-size: 16px; color: var(--muted); }
+.progcol .asof { font-size: 15px; color: var(--muted); }
+.progcol .stale, .project .stale { color: var(--warn); font-weight: 700; }
+.box.substatus { background: #f7f7f7; border: 2px solid #8a8a8a; }
+.box.substatus.st-box-open { background: var(--live-soft); border-color: var(--live); }
+.box.substatus.st-box-upcoming { background: var(--accent-soft); border-color: var(--accent); }
+#freshness .alert { font-weight: 600; }
+@media (min-width: 761px) {
+  .listcard .rtable thead th:nth-child(1) { width: 15%; }
+  .listcard .rtable thead th:nth-child(2) { width: 10%; }
+  .listcard .rtable thead th:nth-child(3) { width: 9%; }
+  .listcard .rtable thead th:nth-child(4) { width: 16%; }
+  .listcard .rtable thead th:nth-child(5) { width: 20%; }
+  .listcard .rtable thead th:nth-child(6) { width: 10%; }
+  .listcard .rtable thead th:nth-child(7) { width: 20%; }
+}
+@media (max-width: 760px) {
+  .rtable tr[data-st="open"] { background: var(--live-soft); border: 3px solid var(--live); }
+  .rtable tr[data-st="open"] > th:first-child { box-shadow: none; }
+  .rtable tr[data-st="upcoming"] { border: 2px solid var(--accent); }
+  .rtable tr[data-st="upcoming"] > th:first-child { box-shadow: none; }
+  .card.live { padding: 12px; }
+}
+.prionote { margin: 6px 0 0; font-size: 16px; }

@@ -1,11 +1,11 @@
 window.HOUSING_DATA = {
   "schemaVersion": 1,
-  "lastCheckedAt": "2026-12-13T00:33:05+08:00",
+  "lastCheckedAt": "2026-12-13T01:01:56+08:00",
   "isInitialSnapshot": true,
   "lastCheckNewProjectIds": [],
-  "districtVerification": "区级住建部门网站尚未核实,仅核对市住建局官网公告",
+  "districtVerification": "仅扫描深圳市住建局官网两个市级栏目的近期页面（通知公告前6页、住房保障通知公告前5页），并个别补录南山区085号批次；其他区级栏目、更早公告、人才住房常态化入口和实时余量未核查，不代表全市全覆盖",
   "checkStatus": "partial",
-  "checkMessage": "12月13日复核市级两个栏目各前6页中的2026年9月13日至12月13日配售通告，并补录部分历史批次；其他历史批次、区级栏目、常态化入口及实时余量未查全",
+  "checkMessage": "12月13日扫描市住建局通知公告前6页（最早至9月10日）和住房保障通知公告前5页（最早至8月26日），并补录部分历史批次及南山区085号历史批次；公告正文自动提取及后续公告仍待人工复核，区级栏目未系统核查，常态化入口及实时余量未查全",
   "sources": [
     {
       "name": "深圳市住房和建设局官网-通知公告",
@@ -14,6 +14,10 @@ window.HOUSING_DATA = {
     {
       "name": "深圳市住房和建设局官网-首页",
       "url": "https://zjj.sz.gov.cn/"
+    },
+    {
+      "name": "深圳市住房和建设局官网-住房保障通知公告",
+      "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/index.html"
     }
   ],
   "projects": [
@@ -29,7 +33,9 @@ window.HOUSING_DATA = {
       "subscription": {
         "start": "2026-12-08T14:00:00+08:00",
         "end": "2026-12-14T18:00:00+08:00",
-        "note": "线上申请认购;截止前未提交视为放弃,截止后不再受理(通告原文)"
+        "note": "线上申请认购;截止前未提交视为放弃,截止后不再受理(通告原文)",
+        "verifiedAt": "2026-12-13",
+        "sourceUrl": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_13102093.html"
       },
       "units": [
         {
@@ -53,6 +59,10 @@ window.HOUSING_DATA = {
       "officialUrl": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_13102093.html",
       "attachments": [
         {
+          "title": "面向人才配售住房通告（住保售〔2026〕097号，住房保障通知公告栏目）",
+          "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_13102094.html"
+        },
+        {
           "title": "关于面向人才配售住房有关事项的通知(2026097-1)",
           "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_13102102.html"
         },
@@ -72,7 +82,14 @@ window.HOUSING_DATA = {
       "firstSeenAt": "2026-12-12",
       "updatedAt": "2026-12-12",
       "announcementDate": "2026-12-08",
-      "notes": "项目共1350套(约90㎡ 765套/约120㎡ 450套/约150㎡ 135套),本批次仅配售1栋一单元03、04号房与三单元02、03号房共180套。预售房,计划2026-12-31前完成交付、签订预售合同;2026-11-05已取得竣工验收备案回执。咨询电话 0755-86266999。"
+      "notes": "项目共1350套(约90㎡ 765套/约120㎡ 450套/约150㎡ 135套),本批次仅配售1栋一单元03、04号房与三单元02、03号房共180套。预售房,计划2026-12-31前完成交付、签订预售合同;2026-11-05已取得竣工验收备案回执。咨询电话 0755-86266999。",
+      "progress": {
+        "asOf": "2026-12-13",
+        "facts": [],
+        "unverified": [
+          "认购截止后的资格审核、选房安排尚未公布或未核实"
+        ]
+      }
     },
     {
       "id": "szjj-2026-094-jinxiyuan",
@@ -139,7 +156,25 @@ window.HOUSING_DATA = {
       "firstSeenAt": "2026-12-12",
       "updatedAt": "2026-12-12",
       "announcementDate": "2026-11-24",
-      "notes": "已竣工验收交付使用,购房手续办理完成后即可交付;开发建设单位为深圳市信城龙安房地产有限公司。咨询电话 0755-83138281。资格审核公示页的合格名单含个人信息,本数据不收录。"
+      "notes": "已竣工验收交付使用,购房手续办理完成后即可交付;开发建设单位为深圳市信城龙安房地产有限公司。咨询电话 0755-83138281。资格审核公示页的合格名单含个人信息,本数据不收录。",
+      "progress": {
+        "asOf": "2026-12-13",
+        "facts": [
+          {
+            "text": "认购结束，共28户提交认购申请，24户资格审核合格、4户不合格",
+            "date": "2026-12-09",
+            "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_13103986.html"
+          },
+          {
+            "text": "资格审核结果公示 2026-12-09 至 2026-12-15（公示期内可变更信息、提出异议或撤销认购）",
+            "date": "2026-12-09",
+            "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_13103986.html"
+          }
+        ],
+        "unverified": [
+          "后续终审名单、摇号、选房的时间和结果"
+        ]
+      }
     },
     {
       "id": "szjj-2026-091-longqihuafu",
@@ -206,7 +241,25 @@ window.HOUSING_DATA = {
       "firstSeenAt": "2026-12-12",
       "updatedAt": "2026-12-12",
       "announcementDate": "2026-11-24",
-      "notes": "房源位于1栋一、二单元,2栋一至六单元;预计交付时间2027-01-31;开发建设单位为聚龙居置业(深圳)有限公司。咨询电话 0755-28266891。资格审核公示页的合格名单含个人信息,本数据不收录。"
+      "notes": "房源位于1栋一、二单元,2栋一至六单元;预计交付时间2027-01-31;开发建设单位为聚龙居置业(深圳)有限公司。咨询电话 0755-28266891。资格审核公示页的合格名单含个人信息,本数据不收录。",
+      "progress": {
+        "asOf": "2026-12-13",
+        "facts": [
+          {
+            "text": "认购结束，共84户提交认购申请，76户资格审核合格、8户不合格",
+            "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_13103982.html",
+            "date": "2026-12-09"
+          },
+          {
+            "text": "资格审核结果公示 2026-12-09 至 2026-12-15；放弃认购须在 2026-12-15 18:00 前撤销申请",
+            "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_13103982.html",
+            "date": "2026-12-09"
+          }
+        ],
+        "unverified": [
+          "后续终审名单、摇号、选房的时间和结果"
+        ]
+      }
     },
     {
       "id": "szjj-2026-095-heruifu",
@@ -278,7 +331,30 @@ window.HOUSING_DATA = {
       "firstSeenAt": "2026-12-12",
       "updatedAt": "2026-12-12",
       "announcementDate": "2026-11-24",
-      "notes": "房源位于1栋A至F座;已竣工验收交付使用;开发建设单位为深圳市深星辰科技发展有限公司。咨询电话 0755-29986666。资格审核公示页的合格名单含个人信息,本数据不收录。"
+      "notes": "房源位于1栋A至F座;已竣工验收交付使用;开发建设单位为深圳市深星辰科技发展有限公司。咨询电话 0755-29986666。资格审核公示页的合格名单含个人信息,本数据不收录。",
+      "progress": {
+        "asOf": "2026-12-13",
+        "facts": [
+          {
+            "text": "认购结束，共78户提交认购申请，70户资格审核合格、8户不合格",
+            "date": "2026-12-08",
+            "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_13101720.html"
+          },
+          {
+            "text": "资格审核结果公示 2026-12-08 至 2026-12-14",
+            "date": "2026-12-08",
+            "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_13101720.html"
+          },
+          {
+            "text": "原配售通告载明集中选房结束后如有剩余房源，按“现场认购、即时选房、资格后审、动态公示”常态化配售，不再另行发布配售通告",
+            "date": "2026-11-24",
+            "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_13076744.html"
+          }
+        ],
+        "unverified": [
+          "常态化配售是否已开始、剩余房源"
+        ]
+      }
     },
     {
       "id": "szjj-2026-090-weichengxiandeirufu",
@@ -345,7 +421,25 @@ window.HOUSING_DATA = {
       "firstSeenAt": "2026-12-12",
       "updatedAt": "2026-12-12",
       "announcementDate": "2026-11-24",
-      "notes": "项目剩余房源226套,其中6套作样板房暂不销售,本次供应220套;已竣工验收交付使用;开发建设单位为深圳市伟城房地产开发有限公司,监管单位为光明区住房和建设局。咨询电话 0755-88656566。"
+      "notes": "2026-11-24配售公告时点:项目剩余房源226套,其中6套作样板房暂不销售,本次供应220套(公告时点数字,不是实时余量);已竣工验收交付使用;开发建设单位为深圳市伟城房地产开发有限公司,监管单位为光明区住房和建设局。咨询电话 0755-88656566。",
+      "progress": {
+        "asOf": "2026-12-13",
+        "facts": [
+          {
+            "text": "认购结束，共51户提交认购申请，45户资格审核合格、6户不合格",
+            "date": "2026-12-07",
+            "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_13100959.html"
+          },
+          {
+            "text": "资格审核结果公示 2026-12-08 至 2026-12-14",
+            "date": "2026-12-07",
+            "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_13100959.html"
+          }
+        ],
+        "unverified": [
+          "后续终审名单、摇号、选房的时间和结果"
+        ]
+      }
     },
     {
       "id": "szjj-2026-083-huayuelongyuan",
@@ -380,21 +474,49 @@ window.HOUSING_DATA = {
       "attachments": [
         {
           "title": "083号批次选房通告（附件含申请人名单）",
-          "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_13082373.html"
+          "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_13082374.html"
         },
         {
           "title": "083号资格审核结果公示（附件含申请人名单，截止时间与原通告不一致）",
-          "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_13059378.html"
+          "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_13059379.html"
         },
         {
           "title": "083号选房事项通知",
-          "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_13082387.html"
+          "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_13082388.html"
         }
       ],
       "firstSeenAt": "2026-12-13",
       "updatedAt": "2026-12-13",
       "announcementDate": "2026-10-21",
-      "notes": "该批次公告规定如常态化配售，先现场选房并签认购协议，之后审核资格，涉及2万元认购订金；缴纳订金前须自行核实资格、退款条件和协议。项目咨询电话0755-86266999。原始供应套数非当前余量。"
+      "notes": "该批次公告规定如常态化配售，先现场选房并签认购协议，之后审核资格，涉及2万元认购订金；缴纳订金前须自行核实资格、退款条件和协议。项目咨询电话0755-86266999。原始供应套数非当前余量。",
+      "progress": {
+        "asOf": "2026-12-13",
+        "facts": [
+          {
+            "text": "资格终审结果：终审合格认购申请家庭共92户（名单含个人信息，本页不收录）",
+            "date": "2026-11-23",
+            "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_13074489.html"
+          },
+          {
+            "text": "选房通告：终审合格认购申请家庭共92户，分五个队列（4/7/10/67/4户），已按公证摇号结果确定选房名单和排位（名单含个人信息，本页不收录）",
+            "date": "2026-11-26",
+            "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_13082374.html"
+          },
+          {
+            "text": "选房事项通知安排选房时间为2026-11-28上午",
+            "date": "2026-11-26",
+            "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_13082388.html"
+          },
+          {
+            "text": "通告载明集中选房结束后如有剩余房源，按“现场认购、即时选房、资格后审、动态公示”常态化配售，不再另行发布配售通告",
+            "date": "2026-11-26",
+            "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_13082374.html"
+          }
+        ],
+        "unverified": [
+          "常态化配售是否实际开始、能否认购及实际余量（未核实，不代表已售罄）"
+        ]
+      }
     },
     {
       "id": "szjj-2026-073-huayuelongyuan",
@@ -437,13 +559,26 @@ window.HOUSING_DATA = {
       "attachments": [
         {
           "title": "073号批次选房通告（附件含申请人名单）",
-          "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_13045263.html"
+          "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_13045264.html"
         }
       ],
       "firstSeenAt": "2026-12-13",
       "updatedAt": "2026-12-13",
       "announcementDate": "2026-09-28",
-      "notes": "073号四房与083号三房是同一项目不同批次，不应相加视作当前余量。学校排名不自动等同官方人才认定。咨询电话0755-86266999。"
+      "notes": "073号四房与083号三房是同一项目不同批次，不应相加视作当前余量。学校排名不自动等同官方人才认定。咨询电话0755-86266999。",
+      "progress": {
+        "asOf": "2026-12-13",
+        "facts": [
+          {
+            "text": "选房通告载明集中选房结束后如有剩余房源，将按“现场认购、即时选房、资格后审、动态公示”常态化配售",
+            "date": "2026-10-29",
+            "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_13045264.html"
+          }
+        ],
+        "unverified": [
+          "常态化配售是否开展及实际余量"
+        ]
+      }
     },
     {
       "id": "szjj-2026-068-ruijinggongguan",
@@ -453,7 +588,7 @@ window.HOUSING_DATA = {
       "district": "光明",
       "housingType": "安居型商品房",
       "status": "closed",
-      "statusNote": "本批集中认购于2026-09-13 18:00截止；后续房源、是否再次配售待核实。",
+      "statusNote": "本批集中认购于2026-09-13 18:00截止；官方已发布选房通告，安排2026-09-27下午选房，该日期已过。实际选房情况、当前可认购情况和剩余房源未核实。",
       "address": "深圳市光明区马田街道科达路（科达一路）与科先路（科达三路）交汇处西南侧",
       "subscription": {
         "start": "2026-09-05T09:00:00+08:00",
@@ -482,11 +617,38 @@ window.HOUSING_DATA = {
         "申请家庭还须符合住房和政策性住房限制等条件，详见官方通告。",
         "单身及二至三人家庭可认购两房；领军人才、四人及以上家庭可认购两房或三房。"
       ],
-      "attachments": [],
+      "attachments": [
+        {
+          "title": "068号批次选房通告（附件含申请人名单）",
+          "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12995183.html"
+        },
+        {
+          "title": "068号选房事项通知",
+          "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12995176.html"
+        }
+      ],
       "firstSeenAt": "2026-12-13",
       "updatedAt": "2026-12-13",
       "announcementDate": "2026-09-04",
-      "notes": "预计2026-10-31前交付，为当时公告预计时间，实际交付情况未核实。咨询电话0755-26662667。"
+      "notes": "预计2026-10-31前交付，为当时公告预计时间，实际交付情况未核实。咨询电话0755-26662667。",
+      "progress": {
+        "asOf": "2026-12-13",
+        "facts": [
+          {
+            "text": "选房通告载明合格认购申请家庭共93户，已按2026-09-22公证摇号结果确定选房名单和排位（名单含个人信息，本页不收录）",
+            "date": "2026-09-22",
+            "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12995183.html"
+          },
+          {
+            "text": "选房事项通知安排选房时间为2026-09-27下午，该日期已过；是否按期举行及选房结果未核实",
+            "date": "2026-09-22",
+            "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12995176.html"
+          }
+        ],
+        "unverified": [
+          "实际选房结果、当前可认购情况和剩余房源（不能与060号等同项目批次数量相加）"
+        ]
+      }
     },
     {
       "id": "szjj-2026-069-longqihuafu",
@@ -530,7 +692,23 @@ window.HOUSING_DATA = {
       "firstSeenAt": "2026-12-13",
       "updatedAt": "2026-12-13",
       "announcementDate": "2026-09-14",
-      "notes": "069号选房通告于2026-10-22发布。091号是同项目的后续批次；不能推断实际成交、现有余量或最新交付。项目咨询电话 0755-28266891。"
+      "notes": "069号选房通告于2026-10-22发布。091号是同项目的后续批次；不能推断实际成交、现有余量或最新交付。项目咨询电话 0755-28266891。",
+      "progress": {
+        "asOf": "2026-12-13",
+        "facts": [
+          {
+            "text": "069号选房通告于 2026-10-22 发布",
+            "date": "2026-10-22",
+            "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_13034864.html"
+          },
+          {
+            "text": "同项目后续另有091号配售批次，房源可能重叠"
+          }
+        ],
+        "unverified": [
+          "选房结果、当前可认购情况和剩余房源"
+        ]
+      }
     },
     {
       "id": "szjj-2026-072-weichengxianderuifu",
@@ -574,7 +752,23 @@ window.HOUSING_DATA = {
       "firstSeenAt": "2026-12-13",
       "updatedAt": "2026-12-13",
       "announcementDate": "2026-09-22",
-      "notes": "072号选房通告于2026-10-22发布。090号是同项目的后续批次，房源可能重叠。项目咨询电话 0755-88656566。"
+      "notes": "072号选房通告于2026-10-22发布。090号是同项目的后续批次，房源可能重叠。项目咨询电话 0755-88656566。",
+      "progress": {
+        "asOf": "2026-12-13",
+        "facts": [
+          {
+            "text": "072号选房通告于 2026-10-22 发布",
+            "date": "2026-10-22",
+            "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_13034904.html"
+          },
+          {
+            "text": "同项目后续另有090号配售批次，房源可能重叠"
+          }
+        ],
+        "unverified": [
+          "选房结果、当前可认购情况和剩余房源"
+        ]
+      }
     },
     {
       "id": "szjj-2026-077-jinxiyuan",
@@ -618,7 +812,23 @@ window.HOUSING_DATA = {
       "firstSeenAt": "2026-12-13",
       "updatedAt": "2026-12-13",
       "announcementDate": "2026-09-29",
-      "notes": "077号选房通告于2026-10-29发布。094号是同项目的后续批次，房源可能重叠。本批次公告称按预售模式配售；现状需以最新资料为准。项目咨询电话 0755-83138281。"
+      "notes": "077号选房通告于2026-10-29发布。094号是同项目的后续批次，房源可能重叠。本批次公告称按预售模式配售；现状需以最新资料为准。项目咨询电话 0755-83138281。",
+      "progress": {
+        "asOf": "2026-12-13",
+        "facts": [
+          {
+            "text": "077号选房通告于 2026-10-29 发布",
+            "date": "2026-10-29",
+            "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_13045255.html"
+          },
+          {
+            "text": "同项目后续另有094号配售批次，房源可能重叠"
+          }
+        ],
+        "unverified": [
+          "选房结果、当前可认购情况和剩余房源"
+        ]
+      }
     },
     {
       "id": "szjj-2026-067-jinxiyuan",
@@ -662,7 +872,375 @@ window.HOUSING_DATA = {
       "firstSeenAt": "2026-12-13",
       "updatedAt": "2026-12-13",
       "announcementDate": "2026-08-21",
-      "notes": "067号首次公告在三个月窗口之前，但选房通告发表于2026-09-18。077号和094号为同项目后续批次，房源可能重叠。本批次公告称按预售模式配售；现状需以最新资料为准。项目咨询电话 0755-83138281。"
+      "notes": "067号首次公告在三个月窗口之前，但选房通告发表于2026-09-18。077号和094号为同项目后续批次，房源可能重叠。本批次公告称按预售模式配售；现状需以最新资料为准。项目咨询电话 0755-83138281。",
+      "progress": {
+        "asOf": "2026-12-13",
+        "facts": [
+          {
+            "text": "067号选房通告于 2026-09-18 发布",
+            "date": "2026-09-18",
+            "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_12988846.html"
+          },
+          {
+            "text": "同项目后续另有077号、094号配售批次，房源可能重叠"
+          }
+        ],
+        "unverified": [
+          "选房结果、当前可认购情况和剩余房源"
+        ]
+      }
+    },
+    {
+      "id": "szjj-2026-062-longqihuafu",
+      "name": "龙栖华府",
+      "district": "龙岗",
+      "housingType": "安居型商品房",
+      "officialUrl": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12934560.html",
+      "noticeUrl": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12934552.html",
+      "status": "closed",
+      "statusNote": "历史配售批次，认购已截止，选房已安排；不能与其他批次数量相加。当前可认购情况和剩余房源未核实。",
+      "address": "深圳市龙岗区园山街道福桐路79号",
+      "subscription": {
+        "start": "2026-08-13T14:00:00+08:00",
+        "end": "2026-08-30T18:00:00+08:00",
+        "note": "062号历史批次集中认购，已结束。"
+      },
+      "units": [
+        {
+          "layout": "两房",
+          "area": "约67平方米",
+          "count": 2299,
+          "price": null
+        },
+        {
+          "layout": "三房",
+          "area": "约85平方米",
+          "count": 1039,
+          "price": null
+        }
+      ],
+      "totalUnits": 3338,
+      "priceSummary": "项目配售均价 24353.98 元/平方米（按建筑面积计算，含装修价格 1373.98 元/平方米）；单套价格以官方价格表为准。",
+      "eligibility": [
+        "第一队列：符合条件的安居型商品房在册轮候家庭或领军人才。",
+        "第二、第三队列有不同的本市户籍、社保和单身年龄要求，详见本批次官方公告。",
+        "申请家庭还须符合住房和政策性住房等限制，详见本批次官方公告。",
+        "单身及二至三人家庭可认购两房；领军人才、四人及以上家庭可认购两房或三房。",
+        "上述为历史批次条件，不能代替后续批次的资格核验。"
+      ],
+      "attachments": [
+        {
+          "title": "062号批次选房通告（附件含申请人名单）",
+          "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12976335.html"
+        },
+        {
+          "title": "062号选房事项通知",
+          "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12976338.html"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "updatedAt": "2026-12-13",
+      "announcementDate": "2026-08-13",
+      "selectionNotice": {
+        "date": "2026-09-10",
+        "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12976335.html",
+        "note": "选房通告载明合格认购申请家庭48户；选房时间2026-09-13下午（见选房通知 post_12976338.html）。"
+      },
+      "notes": "062号选房通告发布于2026-09-10。官网通知预计交付2026-10-31，实际交付情况未核实。当前剩余房源未核实。项目咨询电话 0755-28266891。",
+      "progress": {
+        "asOf": "2026-12-13",
+        "facts": [
+          {
+            "text": "选房通告载明合格认购申请家庭48户（名单含个人信息，本页不收录）",
+            "date": "2026-09-10",
+            "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12976335.html"
+          },
+          {
+            "text": "选房事项通知安排选房时间为2026-09-13下午，该日期已过",
+            "date": "2026-09-10",
+            "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12976338.html"
+          }
+        ],
+        "unverified": [
+          "选房实际情况、当前可认购情况和剩余房源（历史批次，不能与069号、091号等同项目批次数量相加）"
+        ]
+      }
+    },
+    {
+      "id": "szjj-2026-063-weichengxianderuifu",
+      "name": "伟城贤德瑞府",
+      "district": "光明",
+      "housingType": "安居型商品房",
+      "officialUrl": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12936933.html",
+      "noticeUrl": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12936928.html",
+      "status": "closed",
+      "statusNote": "历史配售批次，认购已截止，选房已安排；不能与其他批次数量相加。当前可认购情况和剩余房源未核实。",
+      "address": "深圳市光明区公明街道李松蓢大园路与李松蓢炮台路交汇处西南侧",
+      "subscription": {
+        "start": "2026-08-15T09:00:00+08:00",
+        "end": "2026-08-30T18:00:00+08:00",
+        "note": "063号历史批次集中认购，已结束。"
+      },
+      "units": [
+        {
+          "layout": "两房",
+          "area": "约70平方米",
+          "count": 182,
+          "price": null
+        },
+        {
+          "layout": "三房",
+          "area": "约90平方米",
+          "count": 86,
+          "price": null
+        }
+      ],
+      "totalUnits": 268,
+      "priceSummary": "项目配售均价 21950 元/平方米（按建筑面积计算，不含装修）；单套价格以官方价格表为准。",
+      "eligibility": [
+        "第一队列：符合条件的安居型商品房在册轮候家庭或领军人才。",
+        "第二、第三队列有不同的本市户籍、社保和单身年龄要求，详见本批次官方公告。",
+        "申请家庭还须符合住房和政策性住房等限制，详见本批次官方公告。",
+        "单身及二至三人家庭可认购两房；领军人才、四人及以上家庭可认购两房或三房。",
+        "上述为历史批次条件，不能代替后续批次的资格核验。"
+      ],
+      "attachments": [
+        {
+          "title": "063号批次选房通告（附件含申请人名单）",
+          "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12976348.html"
+        },
+        {
+          "title": "063号选房事项通知",
+          "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12976353.html"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "updatedAt": "2026-12-13",
+      "announcementDate": "2026-08-14",
+      "selectionNotice": {
+        "date": "2026-09-10",
+        "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12976348.html",
+        "note": "选房通告载明合格认购申请家庭58户；选房时间2026-09-12上午（见选房通知 post_12976353.html）。"
+      },
+      "notes": "063号选房通告发布于2026-09-10。三房86套含无障碍住房14套；2026-08-14通知称当时项目剩余房源274套（该日期的历史情况，非当前余量），其中6套作为样板房暂不销售。当前剩余房源未核实。项目咨询电话 0755-88656566。",
+      "progress": {
+        "asOf": "2026-12-13",
+        "facts": [
+          {
+            "text": "选房通告载明合格认购申请家庭58户（名单含个人信息，本页不收录）",
+            "date": "2026-09-10",
+            "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12976348.html"
+          },
+          {
+            "text": "选房事项通知安排选房时间为2026-09-12上午，该日期已过",
+            "date": "2026-09-10",
+            "url": "https://zjj.sz.gov.cn/xxgk/tzgg/content/post_12976353.html"
+          }
+        ],
+        "unverified": [
+          "选房实际情况、当前可认购情况和剩余房源（历史批次，不能与072号、090号等同项目批次数量相加）"
+        ]
+      }
+    },
+    {
+      "id": "szjj-2026-060-ruijinggongguan",
+      "name": "瑞璟公馆",
+      "district": "光明",
+      "housingType": "安居型商品房",
+      "officialUrl": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_12918186.html",
+      "noticeUrl": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_12918169.html",
+      "status": "closed",
+      "statusNote": "历史配售批次，认购已截止，官方公告安排的选房日期已过；不能与其他批次数量相加。选房实际情况、当前可认购情况和剩余房源未核实。",
+      "address": "深圳市光明区马田街道科达一路与科达三路交汇处西南侧",
+      "subscription": {
+        "start": "2026-08-01T09:00:00+08:00",
+        "end": "2026-08-16T18:00:00+08:00",
+        "note": "060号历史批次集中认购，已结束。"
+      },
+      "units": [
+        {
+          "layout": "两房",
+          "area": "约69平方米",
+          "count": 140,
+          "price": null
+        },
+        {
+          "layout": "三房",
+          "area": "约89平方米",
+          "count": 105,
+          "price": null
+        }
+      ],
+      "totalUnits": 245,
+      "priceSummary": "项目配售均价 22251.81 元/平方米（按建筑面积计算，含装修价格 1391.81 元/平方米）；单套价格以官方价格表为准。",
+      "eligibility": [
+        "第一队列：符合条件的安居型商品房在册轮候家庭或领军人才。",
+        "第二、第三队列有不同的本市户籍、社保和单身年龄要求，详见本批次官方公告。",
+        "申请家庭还须符合住房和政策性住房等限制，详见本批次官方公告。",
+        "单身及二至三人家庭可认购两房；领军人才、四人及以上家庭可认购两房或三房。",
+        "上述为历史批次条件，不能代替后续批次的资格核验。"
+      ],
+      "attachments": [
+        {
+          "title": "060号批次选房通告（附件含申请人名单）",
+          "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_12955723.html"
+        },
+        {
+          "title": "060号选房事项通知",
+          "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_12955720.html"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "updatedAt": "2026-12-13",
+      "announcementDate": "2026-07-31",
+      "selectionNotice": {
+        "date": "2026-08-26",
+        "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_12955723.html",
+        "note": "选房通告载明合格认购申请家庭128户；公告安排选房时间2026-08-29下午（见选房通知 post_12955720.html），该日期已过；实际举行情况未核实。"
+      },
+      "notes": "060号配售通告发布于2026-07-31；资格审核、终审、摇号和选房安排见“最近已核实配售进展”中的官方链接。官网通知预计交付2026-10-31前，实际交付情况未核实。选房结果、当前剩余房源及后续状态均未核实。项目咨询电话 0755-26662667。",
+      "progress": {
+        "asOf": "2026-12-13",
+        "facts": [
+          {
+            "text": "资格审核结果公示：共161户提交认购申请，154户资格审核合格（名单含个人信息，本页不收录）",
+            "date": "2026-08-17",
+            "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_12939500.html"
+          },
+          {
+            "text": "资格终审结果：终审合格认购申请家庭共128户",
+            "date": "2026-08-25",
+            "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_12953556.html"
+          },
+          {
+            "text": "公证摇号结果已公布",
+            "date": "2026-08-26",
+            "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_12955704.html"
+          },
+          {
+            "text": "选房通告载明合格认购申请家庭128户（名单含个人信息，本页不收录）",
+            "date": "2026-08-26",
+            "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_12955723.html"
+          },
+          {
+            "text": "选房事项通知安排选房时间为2026-08-29下午，该日期已过；是否按期举行及选房结果未核实",
+            "date": "2026-08-26",
+            "url": "https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/content/post_12955720.html"
+          }
+        ],
+        "unverified": [
+          "选房实际情况、当前可认购情况和剩余房源（历史批次，不能与068号等同项目批次数量相加）"
+        ]
+      }
+    },
+    {
+      "id": "ns-2026-085-shanyuewanhuayuan",
+      "name": "山樾湾花园",
+      "district": "南山",
+      "housingType": "安居型商品房",
+      "officialUrl": "https://www.szns.gov.cn/bsfw/ztfw/zflyfwzt/xmfpjtcgg/content/post_13037194.html",
+      "noticeUrl": "https://www.szns.gov.cn/bsfw/ztfw/zflyfwzt/xmfpjtcgg/content/post_13037196.html",
+      "status": "closed",
+      "statusNote": "南山区历史配售批次，集中认购已于2026-11-08 18:00截止（补充通告延长）；不能与同项目其他批次数量相加。",
+      "address": "深圳市南山区前海路0005号",
+      "subscription": {
+        "start": "2026-10-23T11:30:00+08:00",
+        "end": "2026-11-08T18:00:00+08:00",
+        "note": "原配售通告截止2026-11-04 18:00，2026-11-04补充通告延长至2026-11-08 18:00（以补充通告为准）。",
+        "sourceUrl": "https://www.szns.gov.cn/bsfw/ztfw/zflyfwzt/xmfpjtcgg/content/post_13052806.html",
+        "verifiedAt": "2026-12-13"
+      },
+      "units": [
+        {
+          "layout": "两房",
+          "area": "约70平方米",
+          "count": 878,
+          "price": null
+        },
+        {
+          "layout": "三房",
+          "area": "约90平方米",
+          "count": 553,
+          "price": null
+        }
+      ],
+      "totalUnits": 1431,
+      "priceSummary": "项目配售均价 42640 元/平方米（按建筑面积计算，毛坯价格）；装修标准见售房说明书；单套价格以官方资料为准",
+      "eligibility": [
+        "第一队列：安居型商品房在册轮候家庭，或认购截止前符合安居型商品房申请条件且经市人社局认定的领军人才。",
+        "第二队列：申请人、共同申请人均具本市户籍；社保累计5年以上（本科及以上3年以上）；单身须年满35周岁。",
+        "第三队列：申请人具本市户籍；社保累计5年以上（本科及以上3年以上）；配偶、未成年子女不受户籍限制；单身须年满30周岁。",
+        "申请人、共同申请人在本市无自有住房（申请前5年内未转让或离婚分割），未购买过政策性住房、未享受过人才购房补贴等。",
+        "单身及二至三人家庭可认购两房；领军人才、四人及以上家庭可认购两房或三房（含58套无障碍户型）。",
+        "上述为历史批次条件，不能代替后续批次的资格核验。"
+      ],
+      "attachments": [
+        {
+          "title": "关于安居型商品房配售有关事项的通知（2026085-5）",
+          "url": "https://www.szns.gov.cn/bsfw/ztfw/zflyfwzt/xmfpjtcgg/content/post_13037196.html"
+        },
+        {
+          "title": "补充通告（认购截止延长至11月8日18:00）",
+          "url": "https://www.szns.gov.cn/bsfw/ztfw/zflyfwzt/xmfpjtcgg/content/post_13052806.html"
+        },
+        {
+          "title": "085号认购资格核查结果公示（附件含申请人名单）",
+          "url": "https://www.szns.gov.cn/bsfw/ztfw/zflyfwzt/xmfpjtcgg/content/post_13058089.html"
+        },
+        {
+          "title": "085号认购资格终审结果通告（附件含申请人名单）",
+          "url": "https://www.szns.gov.cn/bsfw/ztfw/zflyfwzt/xmfpjtcgg/content/post_13067668.html"
+        },
+        {
+          "title": "085号选房通告（附件含申请人名单）",
+          "url": "https://www.szns.gov.cn/bsfw/ztfw/zflyfwzt/xmfpjtcgg/content/post_13068581.html"
+        },
+        {
+          "title": "085号选房事项通知（2026085-5）",
+          "url": "https://www.szns.gov.cn/bsfw/ztfw/zflyfwzt/xmfpjtcgg/content/post_13068592.html"
+        },
+        {
+          "title": "085号选房结果公示（详见附件）",
+          "url": "https://www.szns.gov.cn/bsfw/ztfw/zflyfwzt/xmfpjtcgg/content/post_13071946.html"
+        }
+      ],
+      "firstSeenAt": "2026-12-13",
+      "updatedAt": "2026-12-13",
+      "announcementDate": "2026-10-23",
+      "progress": {
+        "asOf": "2026-12-13",
+        "facts": [
+          {
+            "text": "补充通告将线上认购截止时间由2026-11-04 18:00延长至2026-11-08 18:00",
+            "date": "2026-11-04",
+            "url": "https://www.szns.gov.cn/bsfw/ztfw/zflyfwzt/xmfpjtcgg/content/post_13052806.html"
+          },
+          {
+            "text": "认购资格终审结果：终审合格认购申请家庭共157户（名单含个人信息，本页不收录）",
+            "date": "2026-11-16",
+            "url": "https://www.szns.gov.cn/bsfw/ztfw/zflyfwzt/xmfpjtcgg/content/post_13067668.html"
+          },
+          {
+            "text": "选房事项通知安排选房时间为2026-11-22下午，该日期已过",
+            "date": "2026-11-17",
+            "url": "https://www.szns.gov.cn/bsfw/ztfw/zflyfwzt/xmfpjtcgg/content/post_13068592.html"
+          },
+          {
+            "text": "选房结果公示已发布，正文仅称“详见附件”，本页未提取附件，不代表成交数或余量",
+            "date": "2026-11-23",
+            "url": "https://www.szns.gov.cn/bsfw/ztfw/zflyfwzt/xmfpjtcgg/content/post_13071946.html"
+          },
+          {
+            "text": "选房通告载明选房结束后如有剩余房源，将结合项目配售情况开展后续工作，具体方式另行通告",
+            "date": "2026-11-17",
+            "url": "https://www.szns.gov.cn/bsfw/ztfw/zflyfwzt/xmfpjtcgg/content/post_13068581.html"
+          }
+        ],
+        "unverified": [
+          "成交数、当前可认购情况和剩余房源；后续工作是否另行通告（未核查南山区后续公告）"
+        ]
+      },
+      "notes": "南山区住房和建设局发布（区级批次）。配售有关事项通知载明：项目剩余安居型商品房房源共1434套，3套作为样板房暂不销售，本次供应1431套（2026-10-23公告时点数字，不是实时余量）；已竣工验收交付使用。南山区栏目另有同项目070号批次（本页未收录），房源可能重叠，不能相加。业务咨询电话 0755-86952594。"
     }
   ],
   "weeklySummary": null

@@ -70,18 +70,76 @@
     return out;
   }
 
-  // Only auto-downgrade to closed; never infer "open" from dates, since that would overstate availability.
+  // Dates only move a batch the record already marks open/upcoming; closed/unverified/unknown are never upgraded.
   // The deadline instant itself counts as closed: notices require submission before it.
+  // upcoming becomes open only when the official window (start and end) is fully known; a started upcoming
+  // batch without a deadline is 待核实 rather than still "即将开始".
   function effectiveStatus(project, now) {
     var status = STATUS_LABEL[project.status] ? project.status : "unknown";
+    if (status !== "open" && status !== "upcoming") return status;
     var sub = project.subscription || {};
+    var start = parseDate(sub.start);
     var end = parseDate(sub.end, true);
-    if ((status === "open" || status === "upcoming") && end && end <= now) return "closed";
+    if (end && end <= now) return "closed";
+    if (start && now < start) return "upcoming";
+    if (status === "upcoming" && start) return end ? "open" : "unverified";
     return status;
   }
 
-  function statusSignature(projects, now) {
-    return projects.map(function (p) { return effectiveStatus(p, now); }).join(",");
+  var HOUR = 3600 * 1000, DAY = 24 * HOUR;
+
+  // Coarse on purpose: the text (and the refresh signature built from it) changes daily, hourly only near the end.
+  function remainingText(project, now) {
+    var st = effectiveStatus(project, now);
+    var sub = project.subscription || {};
+    if (st === "open") {
+      var end = parseDate(sub.end, true);
+      if (!end) return "截止时间未公布";
+      var ms = end.getTime() - now.getTime();
+      if (ms < HOUR) return "不到 1 小时后截止";
+      if (ms < 2 * DAY) return "约 " + Math.floor(ms / HOUR) + " 小时后截止";
+      return "还剩约 " + Math.floor(ms / DAY) + " 天截止";
+    }
+    if (st === "upcoming") {
+      var start = parseDate(sub.start);
+      if (!start) return "开始时间未公布";
+      var left = start.getTime() - now.getTime();
+      if (left < HOUR) return "不到 1 小时后开始";
+      if (left < 2 * DAY) return "约 " + Math.floor(left / HOUR) + " 小时后开始";
+      return "约 " + Math.floor(left / DAY) + " 天后开始";
+    }
+    return "";
+  }
+
+  // Computed in the browser from the data's own timestamps, so the warning appears even when no update ever runs.
+  // It only measures time since the last manual check; it cannot tell whether a check failed.
+  // A date-only value counts from the end of that day. Missing or unparseable timestamps are treated as stale.
+  var STALE_HOURS = 36;
+
+  function ageHours(value, now) {
+    var d = parseDate(value, true);
+    if (!d) return null;
+    return (now.getTime() - d.getTime()) / HOUR;
+  }
+
+  function isStale(value, now) {
+    var a = ageHours(value, now);
+    return a === null || a >= STALE_HOURS;
+  }
+
+  function ageText(value, now) {
+    var a = ageHours(value, now);
+    if (a === null || a < 0) return "";
+    if (a < 1) return "不到 1 小时前";
+    if (a < 48) return "约 " + Math.floor(a) + " 小时前";
+    return "约 " + Math.floor(a / 24) + " 天前";
+  }
+
+  function statusSignature(projects, now, data) {
+    return projects.map(function (p) {
+      var pr = p.progress && typeof p.progress === "object" ? p.progress.asOf : null;
+      return effectiveStatus(p, now) + ":" + remainingText(p, now) + ":" + (pr ? isStale(pr, now) : "");
+    }).join(",") + "|" + (data ? isStale(data.lastCheckedAt, now) : "");
   }
 
   function statusRank(p, now) {
@@ -99,8 +157,14 @@
       return d ? d.getTime() : Infinity;
     }
     function announced(p) {
-      var d = parseDate(p.announcementDate);
-      return d ? d.getTime() : 0;
+      var d = latestNoticeDate(p);
+      return d ? parseDate(d).getTime() : null;
+    }
+    // Missing or unparseable announcement dates always sink to the bottom.
+    function byAnnounced(a, b) {
+      var x = announced(a), y = announced(b);
+      if (x === null || y === null) return x === y ? 0 : (x === null ? 1 : -1);
+      return cmp(y, x);
     }
     function updated(p) {
       var d = parseDate(p.updatedAt || p.firstSeenAt);
@@ -113,6 +177,8 @@
       if (d === Infinity) return Infinity;
       return statusRank(p, now) === 0 ? d : Math.abs(d - now.getTime());
     }
+    var order = new Map();
+    list.forEach(function (p, i) { order.set(p, i); });
     list.sort(function (a, b) {
       var r = 0;
       if (mode === "deadline") {
@@ -120,11 +186,13 @@
         if (r === 0) r = cmp(deadlineDistance(a), deadlineDistance(b));
       }
       else if (mode === "updated") r = cmp(updated(b), updated(a));
-      else if (mode === "announced") r = cmp(announced(b), announced(a));
+      // Announced order is a stable sort: same-day and undated batches keep their data order, not regrouped by district.
+      else if (mode === "announced") return byAnnounced(a, b) || order.get(a) - order.get(b);
       if (r === 0) r = priorityOf(a.district) - priorityOf(b.district);
       if (r === 0) r = statusRank(a, now) - statusRank(b, now);
       if (r === 0) r = cmp(deadline(a), deadline(b));
       if (r === 0) r = String(a.name || "").localeCompare(String(b.name || ""), "zh-CN");
+      if (r === 0) r = order.get(a) - order.get(b);
       return r;
     });
     return list;
@@ -245,6 +313,30 @@
     return p.announcementDate ? formatDate(p.announcementDate) : "日期待核实";
   }
 
+  // Newest dated official notice for the batch: the original notice or a dated progress fact.
+  // Page check dates (asOf, firstSeenAt, updatedAt) are deliberately excluded; they are not official notices.
+  function latestNoticeDate(p) {
+    var best = null, bestT = -Infinity;
+    function take(v) {
+      var d = parseDate(v);
+      if (d && d.getTime() > bestT) { best = v; bestT = d.getTime(); }
+    }
+    if (p) take(p.announcementDate);
+    var pr = p && p.progress;
+    if (pr && typeof pr === "object" && Array.isArray(pr.facts)) {
+      pr.facts.forEach(function (f) { if (f && typeof f.text === "string" && f.text.trim()) take(f.date); });
+    }
+    return best;
+  }
+
+  function latestNoticeCell(p) {
+    var latest = latestNoticeDate(p);
+    if (!latest) return "日期待核实";
+    var h = esc(formatDate(latest));
+    if (formatDate(latest) !== announcedText(p)) h += '<span class="line meta">原配售公告：' + esc(announcedText(p)) + "</span>";
+    return h;
+  }
+
   function hashFor(id) {
     return "#p-" + encodeURIComponent(String(id == null ? "" : id));
   }
@@ -267,7 +359,7 @@
   }
 
   function batchLabel(p) {
-    var m = /^szjj-(\d{4})-(\d{3})-/.exec(String((p && p.id) || ""));
+    var m = /^(?:szjj|ns)-(\d{4})-(\d{3})-/.exec(String((p && p.id) || ""));
     return m ? m[1] + "年 " + m[2] + "号批次" : "";
   }
 
@@ -307,9 +399,62 @@
     var st = effectiveStatus(p, now);
     var sub = p.subscription || {};
     var h = tag(st);
-    if (st === "upcoming" && sub.start) h += '<span class="line">开始：' + esc(formatDate(sub.start, true)) + "</span>";
+    var left = remainingText(p, now);
+    if (left) h += '<span class="line left">' + esc(left) + "</span>";
+    h += '<span class="line">开始：' + esc(sub.start ? formatDate(sub.start, true) : "未公布") + "</span>";
     h += '<span class="line">截止：' + esc(sub.end ? formatDate(sub.end, true) : "未公布") + "</span>";
     return h;
+  }
+
+  // Only facts with text count; a progress record never implies anything beyond what it lists.
+  function progressOf(p) {
+    var v = p && p.progress;
+    if (!v || typeof v !== "object" || Array.isArray(v)) return null;
+    var facts = (Array.isArray(v.facts) ? v.facts : []).filter(function (f) {
+      return f && typeof f.text === "string" && f.text.trim();
+    }).map(function (f) { return { text: f.text, url: safeUrl(f.url), date: parseDate(f.date) ? f.date : null }; });
+    return { facts: facts, unverified: strings(v.unverified), asOf: parseDate(v.asOf) ? v.asOf : null };
+  }
+
+  function progressAge(pr, now) {
+    if (!pr.asOf) return '<span class="line stale">本页核实日期待补充，可能已过期</span>';
+    var h = '<span class="line asof">本页核实于 ' + esc(formatDate(pr.asOf)) + "</span>";
+    if (isStale(pr.asOf, now)) h += '<span class="line stale">距本页核实已达 ' + STALE_HOURS + " 小时以上，可能已有新进展，请看官方公告</span>";
+    return h;
+  }
+
+  function factDate(f) {
+    return f.date ? "（官方公告 " + formatDate(f.date) + "）" : "";
+  }
+
+  function progressCell(p, now) {
+    var pr = progressOf(p);
+    if (!pr) return '<span class="line none">暂无已核实的后续进展</span>';
+    var h = pr.facts.length
+      ? pr.facts.map(function (f) { return '<span class="line fact">' + esc(f.text + factDate(f)) + "</span>"; }).join("")
+      : '<span class="line none">暂无已核实的后续进展</span>';
+    if (pr.unverified.length) h += '<span class="line pend">待核实：' + esc(pr.unverified.join("；")) + "</span>";
+    return h + progressAge(pr, now);
+  }
+
+  function renderProgress(p, now) {
+    var pr = progressOf(p);
+    var h = '<h3 id="progress-h">最近已核实配售进展</h3>';
+    if (!pr) return h + "<p>暂无已核实的后续进展；本页不推测审核、选房或余量情况。</p>";
+    h += '<div class="box fact"><p class="box-label">已整理的官方公告内容</p>';
+    h += pr.facts.length ? "<ul>" + pr.facts.map(function (f) {
+      return "<li>" + esc(f.text + factDate(f)) + (f.url ? '<span class="src"><a href="' + esc(f.url) +
+        '" target="_blank" rel="noopener noreferrer">查看官方公告</a></span>' : '<span class="src">来源链接待补充，请看下方官方链接</span>') + "</li>";
+    }).join("") + "</ul>" : "<p>暂无已核实的后续进展。</p>";
+    h += "</div>";
+    if (pr.unverified.length) h += '<div class="box pending"><p class="box-label">待核实（本页不推测）</p>' + li(pr.unverified) + "</div>";
+    return h + '<p class="meta">' + progressAge(pr, now) + '<span class="line">原配售公告日期：' + esc(announcedText(p)) + "</span></p>";
+  }
+
+  function liveBadge(st) {
+    if (st === "open") return '<span class="tag live">● 正在认购</span>';
+    if (st === "upcoming") return '<span class="tag soon">即将开始认购</span>';
+    return "";
   }
 
   function td(label, html, cls) {
@@ -319,25 +464,29 @@
   // compact=true is used for the new/weekly lists, which only need enough to identify the project.
   function renderTable(list, ctx, opts) {
     opts = opts || {};
-    var cols = ["项目", "区域与优先级", "公告日", "状态与截止"];
-    if (!opts.compact) cols.push("房型数量", "配售均价与价格说明");
+    var cols = ["项目", "区域与优先级", "最新官方公告日", "认购状态与时间"];
+    if (!opts.compact) cols.push("最近已核实配售进展", "房型数量", "配售均价与价格说明");
     var h = '<table class="rtable' + (opts.compact ? " compact" : "") + '">';
     if (opts.caption) h += "<caption>" + esc(opts.caption) + "</caption>";
     h += "<thead><tr>" + cols.map(function (c) { return '<th scope="col">' + c + "</th>"; }).join("") + "</tr></thead><tbody>";
     list.forEach(function (p) {
       var pr = priorityOf(p.district);
+      var st = effectiveStatus(p, ctx.now);
       var isNew = ctx.newIds.indexOf(p.id) !== -1;
-      var name = (isNew ? '<span class="tag new">新</span>' : "") +
+      var name = liveBadge(st) + (isNew ? '<span class="tag new">新</span>' : "") +
         '<a class="plink" href="' + esc(hashFor(p.id)) + '">' + esc(p.name || "未命名项目") + "</a>" +
         (batchLabel(p) ? '<span class="line meta">' + esc(batchLabel(p)) + "</span>" : "") +
         (p.housingType ? '<span class="line meta">' + esc(p.housingType) + "</span>" : "") +
         (opts.compact ? "" : '<span class="line more" aria-hidden="true">看房型与详情 ›</span>');
-      h += '<tr class="p' + pr + '" data-id="' + esc(p.id) + '">' +
+      h += '<tr class="p' + pr + '" data-id="' + esc(p.id) + '"' + (st === "open" || st === "upcoming" ? ' data-st="' + st + '"' : "") + ">" +
         '<th scope="row" data-label="项目">' + name + "</th>" +
         td("区域与优先级", districtCell(p)) +
-        td("公告日", esc(announcedText(p))) +
-        td("状态与截止", statusCell(p, ctx.now));
-      if (!opts.compact) h += td("房型数量", esc(unitsText(p))) + td("配售均价与价格说明", priceCell(p), "pricecol");
+        td("最新官方公告日", latestNoticeCell(p)) +
+        td("认购状态与时间", statusCell(p, ctx.now), "stcol");
+      if (!opts.compact) {
+        h += td("最近已核实配售进展", progressCell(p, ctx.now), "progcol") +
+          td("房型数量", esc(unitsText(p))) + td("配售均价与价格说明", priceCell(p), "pricecol");
+      }
       h += "</tr>";
     });
     return h + "</tbody></table>";
@@ -443,11 +592,21 @@
     h += back;
     h += '<h2 id="detail-title" tabindex="-1">' + (isNew ? '<span class="tag new">新</span>' : "") + esc(p.name || "未命名项目") + "</h2>";
     if (batchLabel(p)) h += '<p class="meta">' + esc(batchLabel(p)) + "</p>";
-    h += '<p class="meta ann">官方公告：' + esc(announcedText(p)) + "</p>";
+    h += '<p class="meta ann">原配售公告：' + esc(announcedText(p)) + "</p>";
+    var latestN = latestNoticeDate(p);
+    if (latestN && formatDate(latestN) !== announcedText(p)) h += '<p class="meta ann">最新相关官方公告：' + esc(formatDate(latestN)) + "</p>";
     h += '<p class="meta">' + districtCell(p);
     if (p.housingType) h += " · " + esc(p.housingType);
-    h += '</p><p class="meta">' + tag(st) + "认购：" + esc(period) + "</p>";
-    if (p.statusNote) {
+    h += '</p><div class="box substatus st-box-' + st + '"><p class="box-label">认购状态</p><p>' + liveBadge(st) + tag(st) +
+      esc(remainingText(p, ctx.now)) + "</p><p>认购：" + esc(period) + "</p>";
+    var subSrc = safeUrl(sub.sourceUrl);
+    if (parseDate(sub.verifiedAt)) {
+      h += '<p class="meta">认购时间于 ' + esc(formatDate(sub.verifiedAt)) + " 核对官方通告" +
+        (subSrc ? '（<a href="' + esc(subSrc) + '" target="_blank" rel="noopener noreferrer">查看</a>）' : "") + "</p>";
+    }
+    h += '<p class="meta">状态按官方认购时间和当前时间计算，不代表仍有剩余房源。</p></div>';
+    // statusNote predates the progress field; once progress exists it would only repeat it.
+    if (p.statusNote && !progressOf(p)) {
       var stale = st !== (STATUS_LABEL[p.status] ? p.status : "unknown");
       h += '<p class="meta' + (stale ? " stale" : "") + '">' +
         (stale ? "整理时的备注（已过截止时间，以下文字可能过时，状态以上方为准）：" : "") + esc(p.statusNote) + "</p>";
@@ -457,6 +616,7 @@
     h += renderUnits(p);
     h += "<h3>认购时间</h3><p>" + esc(period) + "</p>";
     if (sub.note) h += "<p>" + esc(sub.note) + "</p>";
+    h += renderProgress(p, ctx.now);
 
     h += "<h3>申请条件</h3>";
     var el = strings(p.eligibility);
@@ -732,6 +892,40 @@
     return h;
   }
 
+  // Cross-tab entry point: a batch open for subscription must be visible whichever tab is shown.
+  function renderLive(projects, now) {
+    var open = sortProjects(projects.filter(function (p) { return effectiveStatus(p, now) === "open"; }), "deadline", now);
+    var soon = sortProjects(projects.filter(function (p) { return effectiveStatus(p, now) === "upcoming"; }), "deadline", now);
+    function item(p) {
+      var t = tabInfo(tabOf(p));
+      var end = (p.subscription || {}).end;
+      var start = (p.subscription || {}).start;
+      var st = effectiveStatus(p, now);
+      return '<li><a class="plink" href="' + esc(hashFor(p.id)) + '">' + esc(p.name || "未命名项目") + "</a>" +
+        '<span class="line meta">' + esc(t.label + " · " + districtText(p) + (batchLabel(p) ? " · " + batchLabel(p) : "")) + "</span>" +
+        '<span class="line"><strong>' + esc(remainingText(p, now)) + "</strong>（" +
+        esc(st === "open" ? "截止：" + (end ? formatDate(end, true) : "未公布") : "开始：" + (start ? formatDate(start, true) : "未公布")) + "）</span></li>";
+    }
+    var h = '<h2 id="live-h">现在可以认购的批次（全部类型）</h2>';
+    if (open.length) h += '<ul class="livelist">' + open.map(item).join("") + "</ul>";
+    else h += "<p>本页已收录的批次中，目前没有处于认购期的批次（未收录的批次、常态化配售未核实，不代表没有房源）。</p>";
+    if (soon.length) h += '<p class="box-label">即将开始</p><ul class="livelist soon">' + soon.map(item).join("") + "</ul>";
+    return h + '<p class="meta">按官方认购时间计算；截止时刻一到即显示为已截止。</p>';
+  }
+
+  // Always shown: nothing on this page updates itself, so the age of the data must be explicit.
+  function freshness(data, now) {
+    if (!data || typeof data !== "object") return null;
+    var when = data.lastCheckedAt && parseDate(data.lastCheckedAt) ? formatDate(data.lastCheckedAt, true) : "未知";
+    var age = ageText(data.lastCheckedAt, now);
+    var stale = isStale(data.lastCheckedAt, now);
+    var text = "本页不会自动检查或更新官方公告。资料最近整理于 " + when +
+      (age ? "（" + age + "）" : "") + "。";
+    if (stale) text = "数据可能已过期：" + text + "距上次整理已达 " + STALE_HOURS + " 小时以上（仅按时间判断，不代表检查失败），可能有新批次或新进展未收录，请以官方公告为准。";
+    else text += "认购状态按官方时间自动计算；审核、选房、余量等进展只在人工整理时更新。";
+    return { level: stale ? "bad" : "warn", text: text };
+  }
+
   function renderSources(data) {
     var list = (data && Array.isArray(data.sources) ? data.sources : []).filter(function (s) { return s && safeUrl(s.url); });
     if (!list.length) return "";
@@ -749,7 +943,9 @@
     neighborhoodFor: neighborhoodFor, renderNeighborhood: renderNeighborhood, renderSources: renderSources,
     TABS: TABS, checkLine: checkLine, statusSignature: statusSignature, tabOf: tabOf, tabHash: tabHash, tabFromHash: tabFromHash, projectsInTab: projectsInTab, renderTabs: renderTabs,
     eligibilityRules: eligibilityRules, eligibilityDeadline: eligibilityDeadline, renderVerdict: renderVerdict, assessEligibility: assessEligibility, renderEligibility: renderEligibility, renderMissing: renderMissing,
-    hashFor: hashFor, decorationOf: decorationOf, mayListApplicants: mayListApplicants, idFromHash: idFromHash, unitsText: unitsText
+    hashFor: hashFor, decorationOf: decorationOf, mayListApplicants: mayListApplicants, idFromHash: idFromHash, unitsText: unitsText,
+    remainingText: remainingText, progressOf: progressOf, progressCell: progressCell, renderProgress: renderProgress,
+    renderLive: renderLive, latestNoticeDate: latestNoticeDate, batchLabel: batchLabel, freshness: freshness, isStale: isStale, STALE_HOURS: STALE_HOURS
   };
 
   if (typeof module !== "undefined" && module.exports) {
@@ -760,7 +956,7 @@
   var doc = root.document;
   var data = root.HOUSING_DATA;
   var projects = data && Array.isArray(data.projects) ? data.projects.filter(Boolean) : [];
-  var state = { district: "all", sort: "priority", tab: DEFAULT_TAB, lastId: null, answers: {} };
+  var state = { district: "all", sort: "announced", tab: DEFAULT_TAB, lastId: null, answers: {} };
   var ctx = {
     now: new Date(),
     newIds: newIdsOf(data),
@@ -800,7 +996,13 @@
       : '<p class="card empty">' + esc(emptyText(data, state.district === "all" ? "" : state.district, t.label)) + "</p>");
   }
 
+  function renderFreshness() {
+    var f = freshness(data, ctx.now);
+    fill("freshness", f ? '<div class="alert ' + f.level + '">' + esc(f.text) + "</div>" : "");
+  }
+
   function renderHome(quiet) {
+    fill("live", projects.length ? renderLive(projects, ctx.now) : "");
     fill("new", renderNewSection(data, projects, ctx, state.tab));
     fill("summary", renderSummary(data, projects, ctx, state.tab));
     if (quiet) {
@@ -813,7 +1015,7 @@
 
   var lastSig = "";
   function refreshIfExpired() {
-    if (statusSignature(projects, new Date()) !== lastSig) route(true);
+    if (statusSignature(projects, new Date(), data) !== lastSig) route(true);
   }
 
   var homeEl = doc.getElementById("home");
@@ -825,7 +1027,8 @@
   function route(quiet) {
     quiet = quiet === true;
     ctx.now = new Date();
-    lastSig = statusSignature(projects, ctx.now);
+    lastSig = statusSignature(projects, ctx.now, data);
+    renderFreshness();
     var hash = root.location && root.location.hash;
     var id = idFromHash(hash);
     if (id !== null) {
@@ -863,7 +1066,10 @@
     renderFilters();
     renderList();
   });
-  doc.getElementById("sort").addEventListener("change", function (e) {
+  var sortEl = doc.getElementById("sort");
+  // Browsers may restore an old select value on back/reload; the page state is the source of truth.
+  sortEl.value = state.sort;
+  sortEl.addEventListener("change", function (e) {
     state.sort = e.target.value;
     ctx.now = new Date();
     renderList();
