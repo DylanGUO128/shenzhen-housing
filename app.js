@@ -358,8 +358,12 @@
     return (sub.start ? formatDate(sub.start, true) : "未公布") + " 至 " + (sub.end ? formatDate(sub.end, true) : "未公布");
   }
 
+  function batchParts(p) {
+    return /^(?:szjj|ns|ft)-(\d{4})-(\d{3})-/.exec(String((p && p.id) || ""));
+  }
+
   function batchLabel(p) {
-    var m = /^(?:szjj|ns)-(\d{4})-(\d{3})-/.exec(String((p && p.id) || ""));
+    var m = batchParts(p);
     return m ? m[1] + "年 " + m[2] + "号批次" : "";
   }
 
@@ -372,6 +376,7 @@
   // Decoration status is read only from explicit wording in the official price note, never guessed.
   function decorationOf(text) {
     var t = String(text || "");
+    if (/带装修交付/.test(t) && /不含(室内)?装修/.test(t)) return "带装修交付·均价不含装修";
     if (/不含装修|毛坯/.test(t)) return "不含装修";
     if (/含装修/.test(t)) return "含装修";
     return "是否含装修待核实";
@@ -861,13 +866,20 @@
     return ends.length ? '<p class="meta">本批认购' + esc(when.replace(/^（|）$/g, "")) + "，截止后本区仅供历史参考。</p>" : "";
   }
 
+  // The section sits right under the talent table; naming its single batch keeps it from reading as every row's criteria.
+  function eligibilityTitle(rules, projects) {
+    var p = rules && rules.projectIds.length === 1 ? findProject(projects || [], rules.projectIds[0]) : null;
+    var m = batchParts(p);
+    return (m && p.name ? m[2] + "号" + p.name + "专用：" : "") + "申请条件与初步判断";
+  }
+
   function renderEligibility(rules, answers, opts) {
-    var h = '<h2 id="elig-h" tabindex="-1">申请条件与初步判断</h2>';
+    opts = opts || {};
+    var h = '<h2 id="elig-h" tabindex="-1">' + esc(eligibilityTitle(rules, opts.projects)) + "</h2>";
     if (!rules) {
       return h + '<div class="box pending"><p class="box-label">待核实</p>' +
         "<p>人才住房申请条件资料尚未整理核实，本页暂不列出条件，也不做判断。请以各项目官方公告为准。</p></div>";
     }
-    opts = opts || {};
     h += '<div id="elig-deadline">' + eligibilityDeadline(rules, opts.projects, opts.now) + "</div>";
     h += '<div class="box scopebox"><p class="box-label">只评估以下范围</p><p>' + esc(rules.scope) +
       "</p><p>其他批次或政策的条件可能不同，本区的条件和判断不能套用到其他项目。</p></div>";
@@ -942,7 +954,7 @@
     emptyText: emptyText, renderProject: renderProject, renderSummary: renderSummary, renderTable: renderTable,
     neighborhoodFor: neighborhoodFor, renderNeighborhood: renderNeighborhood, renderSources: renderSources,
     TABS: TABS, checkLine: checkLine, statusSignature: statusSignature, tabOf: tabOf, tabHash: tabHash, tabFromHash: tabFromHash, projectsInTab: projectsInTab, renderTabs: renderTabs,
-    eligibilityRules: eligibilityRules, eligibilityDeadline: eligibilityDeadline, renderVerdict: renderVerdict, assessEligibility: assessEligibility, renderEligibility: renderEligibility, renderMissing: renderMissing,
+    eligibilityRules: eligibilityRules, eligibilityDeadline: eligibilityDeadline, eligibilityTitle: eligibilityTitle, renderVerdict: renderVerdict, assessEligibility: assessEligibility, renderEligibility: renderEligibility, renderMissing: renderMissing,
     hashFor: hashFor, decorationOf: decorationOf, mayListApplicants: mayListApplicants, idFromHash: idFromHash, unitsText: unitsText,
     remainingText: remainingText, progressOf: progressOf, progressCell: progressCell, renderProgress: renderProgress,
     renderLive: renderLive, latestNoticeDate: latestNoticeDate, batchLabel: batchLabel, freshness: freshness, isStale: isStale, STALE_HOURS: STALE_HOURS
