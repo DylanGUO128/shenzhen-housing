@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>公告审核 · 深圳安居房关注</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="review-20261214.css">
+</head>
+<body>
+<header class="hero">
+  <div class="shell">
+    <a class="back" href="./">‹ 返回深圳安居房关注</a>
+    <h1>公告审核</h1>
+    <p>这里单独列出未核实的线索。确认前，不会把它们列作新增房源或剩余房源。选择“有遗漏”表示希望补查或补充，不等于已证实；“舍弃”表示这轮无需继续处理。</p>
+  </div>
+</header>
+<main class="shell">
+  <section class="batch" aria-labelledby="batch-title">
+    <h2 id="batch-title">本轮待审核</h2>
+    <p id="release-info"></p>
+    <p id="coverage"></p>
+  </section>
+  <section aria-labelledby="queue-title">
+    <div class="queue-head">
+      <div><h2 id="queue-title">审核清单</h2><p class="counts" id="counts" aria-live="polite"></p></div>
+      <label for="filter">显示 <select id="filter"><option value="all">全部条目</option><option value="pending">待审核</option><option value="omission">有遗漏</option><option value="discard">已舍弃</option></select></label>
+    </div>
+    <div id="items"><p>正在载入审核清单…</p></div>
+  </section>
+  <section class="handoff" aria-labelledby="handoff-title">
+    <h2 id="handoff-title">交回审核结果</h2>
+    <p>选择仅保存在当前浏览器，不会自动上传或跨设备同步。审核后下载 JSON 发给我，下次更新时我会逐条处理。</p>
+    <button id="export" type="button" disabled>下载审核结果</button>
+    <p id="feedback" role="status" aria-live="polite"></p>
+  </section>
+  <noscript><p>请开启 JavaScript 后再使用审核功能。</p></noscript>
+</main>
+<script src="review-data-20261214.js"></script>
+<script src="review-20261214.js"></script>
+</body>
+</html>
