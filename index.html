@@ -11,14 +11,24 @@
 <body>
 <header class="top">
   <h1>深圳安居房关注</h1>
-  <div class="check" id="check" role="status"><div class="check-inner"><p class="check-label">最近资料整理</p><p class="check-time">正在读取…</p></div></div>
+  <section class="check" aria-label="最新公告核对">
+    <div class="check-inner">
+      <p class="check-label">最新公告核对至</p>
+      <time class="check-time" datetime="2026-12-15T21:44+08:00">2026年12月15日 21:44（北京时间）</time>
+      <p class="check-note">市级住房保障公告首页发现菁云苑 099 批次，认购截止12月21日 18:00。</p>
+      <p class="check-note"><a href="https://zjj.sz.gov.cn/ztfw/zfbz/tzgg2017/" target="_blank" rel="noopener noreferrer">去深圳市住建局官网查看公告 ↗</a></p>
+    </div>
+  </section>
 </header>
 <main>
   <div id="alert" role="alert"></div>
-  <section class="review-entry" aria-label="本次检查与审核">
-    <p><strong>12月14日 20:13 局部检查：</strong>市级两个栏目各前3页；南山、福田仅核对首页标题。上方资料整理时间仍为12月13日整体基准，部分项目可能过时；区级深页、常态化入口和实时余量未查全。</p>
+  <details class="review-entry">
+    <summary>查看核对范围</summary>
+    <p>这次核对了深圳市住建局住房保障公告栏目首页及菁云苑 099 批次两篇公告正文。其他区级栏目、常态化入口和实时余量未查全。</p>
+    <div id="check" class="check" role="status"></div>
+    <section id="scope" class="scope" hidden></section>
     <a href="review.html?v=20261214-201301-v3">查看待审核事项 →</a>
-  </section>
+  </details>
   <nav id="tabs" class="tabs" aria-label="住房类型"></nav>
   <div id="home">
     <section id="live" class="card live" aria-labelledby="live-h" hidden></section>
@@ -37,16 +47,15 @@
     </section>
     <section id="list" class="card listcard" aria-live="polite"></section>
     <section id="eligibility" class="card elig" aria-labelledby="elig-h" hidden></section>
-    <section id="scope" class="scope" hidden></section>
   </div>
   <section id="detail" aria-live="polite" hidden></section>
   <section id="sources" class="sources" hidden></section>
   <p class="disclaimer">页面资料由人工整理，不会自动更新，不代表实时剩余房源。认购前请以官方链接为准。周边优缺点和建议是本页判断，不是官方信息。</p>
 </main>
-<script src="data-20261215.js"></script>
+<script src="data-20261215-099.js"></script>
 <script src="neighborhoods.js"></script>
 <script src="eligibility-097v2.js"></script>
 <script src="history-20261215.js"></script>
-<script src="app-20261215.js"></script>
+<script src="app-20261215-notices.js"></script>
 </body>
 </html>
